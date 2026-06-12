@@ -12,12 +12,10 @@
  */
 import { afterAll, beforeAll, describe, expect, it, test } from "vitest";
 import { generateHarness, waitForIdle, waitForReady, type LiveSyncHarness } from "../harness/harness";
-import {
-    PREFERRED_SETTING_SELF_HOSTED,
-    RemoteTypes,
-    type ObsidianLiveSyncSettings,
-    AutoAccepting,
-} from "@/lib/src/common/types";
+import { PREFERRED_SETTING_SELF_HOSTED } from "@lib/common/models/setting.const.preferred";
+import { RemoteTypes } from "@lib/common/models/setting.const";
+import type { ObsidianLiveSyncSettings } from "@lib/common/models/setting.type";
+import { AutoAccepting } from "@lib/common/models/setting.type";
 import {
     DummyFileSourceInisialised,
     FILE_SIZE_BINS,
@@ -26,7 +24,7 @@ import {
     generateFile,
 } from "../utils/dummyfile";
 import { checkStoredFileInDB, defaultFileOption, testFileWrite } from "../suite/db_common";
-import { delay } from "@/lib/src/common/utils";
+import { delay } from "@lib/common/utils";
 import { closeReplication, performReplication } from "./sync_common_p2p";
 import { settingBase } from "../suite/variables";
 

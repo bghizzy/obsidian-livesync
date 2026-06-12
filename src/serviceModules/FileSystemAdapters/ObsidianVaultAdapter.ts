@@ -1,6 +1,6 @@
-import type { UXDataWriteOptions } from "@/lib/src/common/types";
-import type { IVaultAdapter } from "@/lib/src/serviceModules/adapters";
-import { toArrayBuffer } from "@/lib/src/serviceModules/FileAccessBase";
+import type { UXDataWriteOptions } from "@lib/common/models/fileaccess.type";
+import type { IVaultAdapter } from "@lib/serviceModules/adapters";
+import { toArrayBuffer } from "@lib/serviceModules/FileAccessBase";
 import type { TFile, App, TFolder } from "obsidian";
 
 /**
@@ -55,6 +55,7 @@ export class ObsidianVaultAdapter implements IVaultAdapter<TFile> {
         return await this.app.vault.trash(file, force);
     }
 
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     trigger(name: string, ...data: any[]): any {
         return this.app.vault.trigger(name, ...data);
     }

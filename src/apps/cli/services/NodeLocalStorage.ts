@@ -1,5 +1,4 @@
-import * as nodeFs from "node:fs";
-import * as nodePath from "node:path";
+import { nodeFs, nodePath } from "@cli/lib/nodeModules";
 
 type LocalStorageShape = {
     getItem(key: string): string | null;
@@ -84,7 +83,9 @@ function createNodeLocalStorageShim(): LocalStorageShape {
 }
 
 export function ensureGlobalNodeLocalStorage() {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
     if (!("localStorage" in globalThis) || typeof (globalThis as any).localStorage?.getItem !== "function") {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         (globalThis as any).localStorage = createNodeLocalStorageShim();
     }
 }

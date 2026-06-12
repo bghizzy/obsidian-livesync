@@ -1,4 +1,5 @@
-import type { FilePath, UXStat } from "@/lib/src/common/types";
+import type { FilePath } from "@lib/common/models/db.type";
+import type { UXStat } from "@lib/common/models/fileaccess.type";
 import type {
     IFileSystemAdapter,
     IPathAdapter,
@@ -6,7 +7,7 @@ import type {
     IConversionAdapter,
     IStorageAdapter,
     IVaultAdapter,
-} from "@/lib/src/serviceModules/adapters";
+} from "@lib/serviceModules/adapters";
 import type { TAbstractFile, TFile, TFolder, Stat, App } from "obsidian";
 import { ObsidianConversionAdapter } from "./ObsidianConversionAdapter";
 import { ObsidianPathAdapter } from "./ObsidianPathAdapter";

@@ -1,18 +1,18 @@
 <script lang="ts">
-    import { Menu } from "@/lib/src/services/implements/browser/Menu";
+    import { Menu } from "@lib/services/implements/browser/Menu";
     import { getDialogContext } from "@lib/services/implements/base/SvelteDialog";
     let result = $state<string | boolean>("");
 
     const context = getDialogContext();
 
     async function testUI() {
-        const confirm = await context.services.confirm;
+        const confirm = context.services.confirm;
         const ret = await confirm.askString("Your name", "What is your name?", "John Doe", false);
         result = ret;
     }
     let resultPassword = $state<string | boolean>("");
     async function testPassword() {
-        const confirm = await context.services.confirm;
+        const confirm = context.services.confirm;
         const ret = await confirm.askString("passphrase", "?", "anythingonlyyouknow", true);
         resultPassword = ret;
     }
@@ -52,7 +52,7 @@
                     .onClick(async () => {})
                     .setIcon(mark);
             });
-        m.showAtPosition({ x: event.x, y: event.y });
+        void m.showAtPosition({ x: event.x, y: event.y });
     }
 </script>
 

@@ -1,6 +1,6 @@
-import * as fs from "fs/promises";
-import * as path from "path";
-import type { FilePath, UXStat } from "@lib/common/types";
+import { nodePath as path, fs } from "@cli/lib/nodeModules";
+import type { FilePath } from "@lib/common/models/db.type";
+import type { UXStat } from "@lib/common/models/fileaccess.type";
 import type { IFileSystemAdapter } from "@lib/serviceModules/adapters";
 import { NodePathAdapter } from "./NodePathAdapter";
 import { NodeTypeGuardAdapter } from "./NodeTypeGuardAdapter";
@@ -34,7 +34,7 @@ export class NodeFileSystemAdapter implements IFileSystemAdapter<NodeFile, NodeF
     }
 
     private normalisePath(p: FilePath | string): string {
-        return this.path.normalisePath(p as string);
+        return this.path.normalisePath(p);
     }
 
     async getAbstractFileByPath(p: FilePath | string): Promise<NodeFile | null> {
@@ -76,7 +76,7 @@ export class NodeFileSystemAdapter implements IFileSystemAdapter<NodeFile, NodeF
     }
 
     async statFromNative(file: NodeFile): Promise<UXStat> {
-        return file.stat;
+        return await Promise.resolve(file.stat);
     }
 
     async reconcileInternalFile(p: string): Promise<void> {
